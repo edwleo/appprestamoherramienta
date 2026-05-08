@@ -18,6 +18,12 @@ const AppState = {
   productos: [],
   marcas:    [],
   clientes:  [],
+  prestamos:  [],
+  herramientas:  [],
+  compras:  [],
+  trabajadores:  [],
+  usuarios:  [],
+  categorias:  [],
   deleteTarget: { type: null, id: null, name: null, onConfirm: null },
 };
 
