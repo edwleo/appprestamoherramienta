@@ -168,12 +168,22 @@ INSERT INTO herramientas (idcategoria, idmarca, tipo, modelo, descripcion, fotog
 	(1, 1, 'Eléctrica', 'GSB128', 'Percutor', NULL, 'Sí', 18),
     (2, 2, 'Eléctrica', 'STGS9115', '900W', NULL, 'No', 220);
 
+INSERT INTO personas (apellidos, nombres, tipodoc, nrodoc, telefono, direccion) VALUES 
+	('Ochoa Pachas', 'Julio', 'DNI', '74852211', '956111000', 'Calle Alfonso Ugarte 123 - Chincha Alta'),
+    ('Prada Jimenez', 'Arturo', 'DNI', '45464477', '956777888', 'Urb. Oliva Razeto Mz. G L1 - Pueblo Nuevo'),
+    ('Quintana Perez', 'Raul', 'DNI', '46410022', '956888001', 'Av. Primavera 112 - Pueblo Nuevo'),
+    ('Sotelo Peña', 'Gerardo', 'DNI', '74110022', '956333002', 'Jirón Puno 123 - Grocio Prado'),
+    ('Castilla Astorayme', 'Miguel', 'CEX', '1452145263', '956333008', 'Av. Argentina 854 - Sunampe');
+
 SELECT * FROM marcas;
 SELECT * FROM categorias;
 SELECT * FROM herramientas;
+SELECT * FROM personas;
 SELECT
 	h.idherramienta, h.idcategoria, h.idmarca, h.tipo, h.modelo, h.descripcion, h.fotografia, h.esinalambrico, h.voltaje,
     c.categoria, m.marca
 	FROM herramientas h
     INNER JOIN categorias c ON c.idcategoria = h.idcategoria
-    INNER JOIN marcas m ON m.idmarca = h.idmarca;
+    INNER JOIN marcas m ON m.idmarca = h.idmarca
+    WHERE h.idherramienta = 1
+    ORDER BY h.idherramienta DESC;

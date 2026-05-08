@@ -57,6 +57,11 @@ const ROUTES = {
     view: '/views/herramientas.html',
     module: () => HerramientasModule
   },
+  trabajadores: {
+    title: 'Trabajadores',
+    view: '/views/trabajadores.html',
+    module: () => TrabajadoresModule
+  },
   
   // ── Ejemplo de cómo agregar una ruta nueva en el futuro ──
   // clientes: {

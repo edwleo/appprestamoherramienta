@@ -1,1 +1,122 @@
-<h1>Trabajadores</h1>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Trabajadores</h1>
+    <p class="page-subtitle">Personal que solicita las herramientas</p>
+  </div>
+  <button class="btn-primary-action" id="btnNuevaTrabajador">
+    <i class="bi bi-plus-lg"></i> Nuevo trabajador
+  </button>
+</div>
+
+<div class="search-bar-row">
+  <div class="search-input-wrap">
+    <i class="bi bi-search search-icon"></i>
+    <input type="text" id="searchTrabajador" class="search-input" placeholder="Buscar trabajador…" />
+  </div>
+  <button class="btn-icon-outline" id="btnRefreshTrabajadores" title="Recargar">
+    <i class="bi bi-arrow-clockwise"></i>
+  </button>
+</div>
+
+<div class="card-panel">
+  <div class="table-responsive">
+    <table class="table-custom">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Apellidos</th>
+          <th>Nombres</th>
+          <th>Tipo Doc.</th>
+          <th>Número</th>
+          <th>Contacto</th> <!-- Va Dirección y Teléfono -->
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="bodyTrabajadores">
+        <tr><td colspan="7" class="text-center py-5"><div class="spinner-custom"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span class="text-muted text-sm" id="totalTrabajadoresLabel">Cargando…</span>
+  </div>
+</div>
+
+<!-- ══ MODAL TRABAJADORES (local a esta vista) ══ -->
+<div class="modal-overlay" id="modalTrabajadorOverlay">
+  <div class="modal-panel modal-lg">
+    <div class="modal-header-custom">
+      <div>
+        <div class="modal-title-custom" id="modalTrabajadorTitle">Nuevo trabajador</div>
+        <div class="modal-subtitle">Complete los datos solicitados</div>
+      </div>
+      <button class="btn-modal-close" id="btnCloseModalTrabajador"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-custom">
+      <form id="formTrabajador" novalidate>
+        <input type="hidden" id="trabajadorId" />
+
+        <div class="row">
+          <!-- Apellidos -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Apellidos <span class="required">*</span></label>
+            <input type="text" id="tApellidos" class="input-custom" placeholder="Ej: Pérez Gómez" maxlength="100" required />
+            <div class="field-error" id="err-tApellidos"></div>
+          </div>
+  
+          <!-- Nombres -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Nombres <span class="required">*</span></label>
+            <input type="text" id="tNombres" class="input-custom" placeholder="Ej: Juan Carlos" maxlength="100" required />
+            <div class="field-error" id="err-tNombres"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Tipo documento -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Tipo de documento <span class="required">*</span></label>
+            <select id="tTipoDoc" class="input-custom" required>
+              <option value="" disabled selected>- Seleccione un tipo -</option>
+              <option value="DNI">DNI</option>
+              <option value="CEX">Carnet de extranjería</option>
+            </select>
+            <div class="field-error" id="err-tTipoDoc"></div>
+          </div>
+  
+          <!-- Número documento -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Número de documento <span class="required">*</span></label>
+            <input type="text" id="tNroDoc" class="input-custom" placeholder="Ej: 12345678" maxlength="20" required />
+            <div class="field-error" id="err-tNroDoc"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Teléfono -->
+          <div class="col-md-4">
+            <label class="form-label-custom">Teléfono</label>
+            <input type="text" id="tTelefono" class="input-custom" placeholder="Ej: 987654321" maxlength="20" />
+            <div class="field-error" id="err-tTelefono"></div>
+          </div>
+  
+          <!-- Dirección -->
+          <div class="col-md-8">
+            <label class="form-label-custom">Dirección</label>
+            <input type="text" id="tDireccion" class="input-custom" placeholder="Ej: Av. Siempre Viva 123" maxlength="200" />
+            <div class="field-error" id="err-tDireccion"></div>
+          </div>
+        </div>
+
+      </form>
+      
+    </div>
+    <div class="modal-footer-custom">
+      <button class="btn-cancel" id="btnCancelTrabajador">Cancelar</button>
+      <button class="btn-save"   id="btnSaveTrabajador">
+        <span id="btnSaveTrabajadorText"><i class="bi bi-check-lg me-1"></i> Guardar</span>
+        <span id="btnSaveTrabajadorSpinner" class="d-none"><div class="spinner-sm"></div></span>
+      </button>
+    </div>
+  </div>
+</div>
