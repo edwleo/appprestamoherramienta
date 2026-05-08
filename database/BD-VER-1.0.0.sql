@@ -43,6 +43,7 @@ CREATE TABLE areas
     CONSTRAINT uk_nombrearea_are UNIQUE (nombrearea)
 )ENGINE = INNODB;
 
+/* Esta tabla funciona como una plantilla */
 CREATE TABLE herramientas
 (
 	idherramienta	INT AUTO_INCREMENT PRIMARY KEY,
@@ -50,14 +51,10 @@ CREATE TABLE herramientas
     idmarca 		INT 			NOT NULL,
     tipo 			ENUM('Manual', 'Eléctrica') NOT NULL,
     modelo 			VARCHAR(40) 	NOT NULL,
-    descripcion	 	VARCHAR(100) 	NOT NULL,
+    descripcion	 	VARCHAR(100) 	NOT NULL, 
     fotografia 		VARCHAR(200) 	NULL,
     esinalambrico 	ENUM('Sí', 'No') NOT NULL,
-    ubicacion 		VARCHAR(30) 	NULL,
-    voltaje 		TINYINT 		NULL,
-    numeroserie 	VARCHAR(40) 	NOT NULL,
-    codinventario 	VARCHAR(20) 	NULL,
-    condicion		ENUM('Libre', 'Ocupado', 'Mantenimiento', 'Baja') NOT NULL,
+    voltaje 		DECIMAL(5,2) 	NULL,
 	creado 			DATETIME 		NOT NULL DEFAULT NOW(),
     modificado 		DATETIME 		NULL,
     CONSTRAINT fk_idcategoria_her FOREIGN KEY (idcategoria) REFERENCES categorias (idcategoria),
@@ -107,6 +104,7 @@ CREATE TABLE compras
     CONSTRAINT fk_iduserregistro_cmp FOREIGN KEY (iduserregistro) REFERENCES usuarios (idusuario)
 )ENGINE = INNODB;
 
+/* Esto representa la existencia real de herramientas de la empresa */
 CREATE TABLE detallecompra
 (
 	iddetcompra 	INT AUTO_INCREMENT PRIMARY KEY,
@@ -114,6 +112,10 @@ CREATE TABLE detallecompra
     idherramienta	INT 			NOT NULL,
     cantidad 		SMALLINT 		NOT NULL,
     preciocompra	DECIMAL(7,2) 	NOT NULL,
+	numeroserie 	VARCHAR(40) 	NOT NULL,
+    codinventario 	VARCHAR(20) 	NULL,
+    ubicacion 		VARCHAR(30) 	NULL,
+    condicion		ENUM('Libre', 'Ocupado', 'Mantenimiento', 'Baja') NOT NULL,
     CONSTRAINT fk_idcompra_dco FOREIGN KEY (idcompra) REFERENCES compras (idcompra),
     CONSTRAINT uk_idherramienta_dco UNIQUE (idherramienta),
     CONSTRAINT fk_idherramienta_dco FOREIGN KEY (idherramienta) REFERENCES herramientas (idherramienta)
@@ -158,9 +160,20 @@ INSERT INTO marcas (marca) VALUES
     ('DeWalt');
     
 INSERT INTO categorias (categoria, stockminimo) VALUES
-	('Taladros', 3),
-    ('Amoladoras', 3),
-    ('Pulidoras', 3);
+	('Taladro', 3),
+    ('Amoladora', 3),
+    ('Pulidora', 3);
+
+INSERT INTO herramientas (idcategoria, idmarca, tipo, modelo, descripcion, fotografia, esinalambrico, voltaje) VALUES
+	(1, 1, 'Eléctrica', 'GSB128', 'Percutor', NULL, 'Sí', 18),
+    (2, 2, 'Eléctrica', 'STGS9115', '900W', NULL, 'No', 220);
 
 SELECT * FROM marcas;
 SELECT * FROM categorias;
+SELECT * FROM herramientas;
+SELECT
+	h.idherramienta, h.idcategoria, h.idmarca, h.tipo, h.modelo, h.descripcion, h.fotografia, h.esinalambrico, h.voltaje,
+    c.categoria, m.marca
+	FROM herramientas h
+    INNER JOIN categorias c ON c.idcategoria = h.idcategoria
+    INNER JOIN marcas m ON m.idmarca = h.idmarca;

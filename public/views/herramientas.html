@@ -1,1 +1,137 @@
-<h1>Herramientas</h1>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Herramientas</h1>
+    <p class="page-subtitle">Administrador de perfil de herramientas</p>
+  </div>
+  <button class="btn-primary-action" id="btnNuevaHerramienta">
+    <i class="bi bi-plus-lg"></i> Nueva Herramienta
+  </button>
+</div>
+
+<div class="search-bar-row">
+  <div class="search-input-wrap">
+    <i class="bi bi-search search-icon"></i>
+    <input type="text" id="searchHerramienta" class="search-input" placeholder="Buscar herramienta" />
+  </div>
+  <button class="btn-icon-outline" id="btnRefreshHerramientas" title="Recargar">
+    <i class="bi bi-arrow-clockwise"></i>
+  </button>
+</div>
+
+<div class="card-panel">
+  <div class="table-responsive">
+    <table class="table-custom">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Categoría</th>
+          <th>Marca</th>
+          <th>Tipo</th>
+          <th>Modelo</th>
+          <th>Descripción</th>
+          <th>Voltaje</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="bodyHerramientas">
+        <tr><td colspan="8" class="text-center py-5"><div class="spinner-custom"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    <span class="text-muted text-sm" id="totalHerramientasLabel">Cargando…</span>
+  </div>
+</div>
+
+<!-- ══ MODAL HERRAMIENTAS (local a esta vista) ══ -->
+<div class="modal-overlay" id="modalHerramientaOverlay">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header-custom">
+      <div>
+        <div class="modal-title-custom" id="modalHerramientaTitle">Nueva Herramienta</div>
+        <div class="modal-subtitle">Complete los datos solicitados</div>
+      </div>
+      <button class="btn-modal-close" id="btnCloseModalMarca"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body-custom">
+      <form id="formHerramienta" novalidate>
+        <input type="hidden" id="herramientaId" />
+
+        <!-- <div>
+          <label class="form-label-custom">Nombre de la Marca <span class="required">*</span></label>
+          <input type="text" id="mNombre" class="input-custom" placeholder="Ej: Bosch" maxlength="100" required />
+          <div class="field-error" id="err-mNombre"></div>
+        </div> -->
+
+        <!-- Categorías -->
+        <div>
+          <label class="form-label-custom">Categorías <span class="required"></span></label>
+          <select name="hCategoria" id="hCategoria" class="input-custom" required>
+            <option value="">- Seleccione -</option>
+          </select>
+          <div class="field-error" id="err-hCategoria"></div>
+        </div>
+
+        <!-- Marcas  -->
+        <div>
+          <label class="form-label-custom">Marca <span class="required"></span></label>
+          <select name="hMarca" id="hMarca" class="input-custom" required>
+            <option value="">- Seleccione -</option>
+          </select>
+          <div class="field-error" id="err-hMarca"></div>
+        </div>
+
+        <!-- Tipo -->
+        <div>
+          <label class="form-label-custom">Tipo <span class="required"></span></label>
+          <select name="hTipo" id="hTipo" class="input-custom" required>
+            <option value="">- Seleccione -</option>
+            <option value="Manual">Manual</option>
+            <option value="Eléctrica">Eléctrica</option>
+          </select>
+          <div class="field-error" id="err-hTipo"></div>
+        </div>
+
+        <!-- Modelo -->
+        <div>
+          <label class="form-label-custom">Modelo <span class="required"></span></label>
+          <input type="text" id="hModelo" class="input-custom" maxlength="30" required />
+          <div class="field-error" id="err-"></div>
+        </div>
+
+        <!-- Descripción -->
+        <div>
+          <label class="form-label-custom">Descripción <span class="required"></span></label>
+          <input type="text" id="hDescripcion" class="input-custom" maxlength="30" required />
+          <div class="field-error" id="err-hDescripcion"></div>
+        </div>
+
+        <!-- Inalámbrico -->
+        <div>
+          <label class="form-label-custom">Inalámbrico <span class="required"></span></label>
+          <select name="hInalambrico" id="hInalambrico" class="input-custom" required>
+            <option value="">- Seleccione -</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+          <div class="field-error" id="err-hInalambrico"></div>
+        </div>
+
+        <!-- Voltaje -->
+        <div>
+          <label class="form-label-custom">Voltaje</label>
+          <input type="text" id="hVoltaje" class="input-custom" maxlength="30" required />
+          <div class="field-error" id="err-hVoltaje"></div>
+        </div>
+
+      </form>
+    </div>
+    <div class="modal-footer-custom">
+      <button class="btn-cancel" id="btnCancelHerramienta">Cancelar</button>
+      <button class="btn-save"   id="btnSaveHerramienta">
+        <span id="btnSaveHerramientaText"><i class="bi bi-check-lg me-1"></i> Guardar</span>
+        <span id="btnSaveHerramientaSpinner" class="d-none"><div class="spinner-sm"></div></span>
+      </button>
+    </div>
+  </div>
+</div>
