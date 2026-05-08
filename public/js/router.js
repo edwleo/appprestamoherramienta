@@ -41,6 +41,11 @@ const ROUTES = {
     title: 'Clientes',
     view: '/views/clientes.html',
     module: () => ClientesModule,
+  },
+  prestamos: {
+    title: 'Préstamos',
+    view: '/views/prestamos.html',
+    module: () => PrestamosModule
   }
   // ── Ejemplo de cómo agregar una ruta nueva en el futuro ──
   // clientes: {
