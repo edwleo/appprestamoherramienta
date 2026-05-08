@@ -150,3 +150,17 @@ CREATE TABLE detalleprestamo
     CONSTRAINT fk_iduserentrega_dpr FOREIGN KEY (iduserentrega) REFERENCES usuarios (idusuario),
     CONSTRAINT fk_iduserdevolucion_dpr FOREIGN KEY (iduserdevolucion) REFERENCES usuarios (idusuario)
 )ENGINE = INNODB;
+
+-- Datos de prueba
+INSERT INTO marcas (marca) VALUES 
+	('Bosch'),
+    ('Stanley'),
+    ('DeWalt');
+    
+INSERT INTO categorias (categoria, stockminimo) VALUES
+	('Taladros', 3),
+    ('Amoladoras', 3),
+    ('Pulidoras', 3);
+
+SELECT * FROM marcas;
+SELECT * FROM categorias;
