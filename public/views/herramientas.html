@@ -51,71 +51,77 @@
         <div class="modal-title-custom" id="modalHerramientaTitle">Nueva Herramienta</div>
         <div class="modal-subtitle">Complete los datos solicitados</div>
       </div>
-      <button class="btn-modal-close" id="btnCloseModalMarca"><i class="bi bi-x-lg"></i></button>
+      <button class="btn-modal-close" id="btnCloseModalHerramienta"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body-custom">
       <form id="formHerramienta" novalidate>
         <input type="hidden" id="herramientaId" />
        
-        <!-- Categorías -->
-        <div>
-          <label class="form-label-custom">Categorías <span class="required"></span></label>
-          <select name="hCategoria" id="hCategoria" class="input-custom" required>
-            <option value="">- Seleccione -</option>
-          </select>
-          <div class="field-error" id="err-hCategoria"></div>
+        <div class="row">
+          <!-- Categorías -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Categorías <span class="required"></span></label>
+            <select name="hCategoria" id="hCategoria" class="input-custom" required>
+              <option value="">- Seleccione -</option>
+            </select>
+            <div class="field-error" id="err-hCategoria"></div>
+          </div>
+  
+          <!-- Marcas  -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Marca <span class="required"></span></label>
+            <select name="hMarca" id="hMarca" class="input-custom" required>
+              <option value="">- Seleccione -</option>
+            </select>
+            <div class="field-error" id="err-hMarca"></div>
+          </div>
         </div>
 
-        <!-- Marcas  -->
-        <div>
-          <label class="form-label-custom">Marca <span class="required"></span></label>
-          <select name="hMarca" id="hMarca" class="input-custom" required>
-            <option value="">- Seleccione -</option>
-          </select>
-          <div class="field-error" id="err-hMarca"></div>
-        </div>
-
-        <!-- Tipo -->
-        <div>
-          <label class="form-label-custom">Tipo <span class="required"></span></label>
-          <select name="hTipo" id="hTipo" class="input-custom" required>
-            <option value="">- Seleccione -</option>
-            <option value="Manual">Manual</option>
-            <option value="Eléctrica">Eléctrica</option>
-          </select>
-          <div class="field-error" id="err-hTipo"></div>
-        </div>
-
-        <!-- Modelo -->
-        <div>
-          <label class="form-label-custom">Modelo <span class="required"></span></label>
-          <input type="text" id="hModelo" class="input-custom" maxlength="30" required />
-          <div class="field-error" id="err-"></div>
+        <div class="row">
+          <!-- Tipo -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Tipo <span class="required"></span></label>
+            <select name="hTipo" id="hTipo" class="input-custom" required>
+              <option value="">- Seleccione -</option>
+              <option value="Manual">Manual</option>
+              <option value="Eléctrica">Eléctrica</option>
+            </select>
+            <div class="field-error" id="err-hTipo"></div>
+          </div>
+  
+          <!-- Modelo -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Modelo <span class="required"></span></label>
+            <input type="text" id="hModelo" class="input-custom" maxlength="30" required />
+            <div class="field-error" id="err-"></div>
+          </div>
         </div>
 
         <!-- Descripción -->
         <div>
           <label class="form-label-custom">Descripción <span class="required"></span></label>
-          <input type="text" id="hDescripcion" class="input-custom" maxlength="30" required />
+          <input type="text" id="hDescripcion" class="input-custom" maxlength="100" placeholder="Agregar una descripción" required />
           <div class="field-error" id="err-hDescripcion"></div>
         </div>
 
-        <!-- Inalámbrico -->
-        <div>
-          <label class="form-label-custom">Inalámbrico <span class="required"></span></label>
-          <select name="hInalambrico" id="hInalambrico" class="input-custom" required>
-            <option value="">- Seleccione -</option>
-            <option value="Sí">Sí</option>
-            <option value="No">No</option>
-          </select>
-          <div class="field-error" id="err-hInalambrico"></div>
-        </div>
-
-        <!-- Voltaje -->
-        <div>
-          <label class="form-label-custom">Voltaje</label>
-          <input type="text" id="hVoltaje" class="input-custom" maxlength="30" required />
-          <div class="field-error" id="err-hVoltaje"></div>
+        <div class="row">
+          <!-- Inalámbrico -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Inalámbrico <span class="required"></span></label>
+            <select name="hInalambrico" id="hInalambrico" class="input-custom" required>
+              <option value="">- Seleccione -</option>
+              <option value="Sí">Sí</option>
+              <option value="No">No</option>
+            </select>
+            <div class="field-error" id="err-hInalambrico"></div>
+          </div>
+  
+          <!-- Voltaje -->
+          <div class="col-md-6">
+            <label class="form-label-custom">Voltaje</label>
+            <input type="text" id="hVoltaje" class="input-custom" maxlength="30" required />
+            <div class="field-error" id="err-hVoltaje"></div>
+          </div>
         </div>
 
       </form>
