@@ -58,7 +58,12 @@ const CategoriasModule = {
       .join("");
   },
 
-  _filter() {},
+  _filter() {
+    const search = document.getElementById('searchCategoria')?.value.toLowerCase() || '';
+    this._render(AppState.categorias.filter(c =>
+      c.categoria.toLowerCase().includes(search)
+    ));
+  },
 
   /* ── Modal ───────────────────────────── */
   _openModal(mode, categoria = null) {

@@ -51,7 +51,13 @@ const ROUTES = {
     title: 'Categorías',
     view: '/views/categorias.html',
     module: () => CategoriasModule
-  }
+  },
+  herramientas: {
+    title: 'Herramientas',
+    view: '/views/herramientas.html',
+    module: () => HerramientasModule
+  },
+  
   // ── Ejemplo de cómo agregar una ruta nueva en el futuro ──
   // clientes: {
   //   title:  'Clientes',
