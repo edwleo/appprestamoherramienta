@@ -51,7 +51,7 @@ const MarcasModule = {
               <span class="fw-600">${escapeHtml(m.marca)}</span>
             </div>
           </td>
-          <td><span class="badge-garantia">${total} producto${total !== 1 ? 's' : ''}</span></td>
+          <td><span class="badge-garantia">${total} herramienta${total !== 1 ? 's' : ''}</span></td>
           <td>
             <button class="btn-action btn-action-edit"   onclick="MarcasModule.openEdit(${m.idmarca})"   title="Editar"><i class="bi bi-pencil-fill"></i></button>
             <button class="btn-action btn-action-delete" onclick="MarcasModule.confirmDel(${m.idmarca},'${escapeHtml(m.marca)}')" title="Eliminar"><i class="bi bi-trash3-fill"></i></button>

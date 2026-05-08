@@ -76,7 +76,8 @@ const DeleteModal = {
     AppState.deleteTarget = { type, id, name, onConfirm };
     const msgs = {
       producto: `¿Eliminar el producto "<strong>${escapeHtml(name)}</strong>"? Esta acción no se puede deshacer.`,
-      marca:    `¿Eliminar la marca "<strong>${escapeHtml(name)}</strong>"? Solo se puede si no tiene productos asociados.`,
+      marca:    `¿Eliminar la marca "<strong>${escapeHtml(name)}</strong>"? Solo se puede si no tiene herramientas asociados.`,
+      categoria: `¿Eliminar la categoría "<strong>${escapeHtml(name)}</strong>"? Solo se puede si no tiene herramientas asociados.`,
     };
     document.getElementById('deleteMessage').innerHTML = msgs[type] || '¿Confirmar eliminación?';
     openOverlay('modalDeleteOverlay');
