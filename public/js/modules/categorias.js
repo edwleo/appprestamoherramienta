@@ -47,9 +47,7 @@ const CategoriasModule = {
               <span class="fw-600">${escapeHtml(c.categoria)}</span>
             </div>
           </td>
-          <td>
-            ${c.stockminimo}
-          </td>
+          <td><span class="cell-precio">${c.stockminimo}</span></td>
           <td><span class="badge-garantia">${total} herramienta${total !== 1 ? "s" : ""}</span></td>
           <td>
             <button class="btn-action btn-action-edit"   onclick="CategoriasModule.openEdit(${c.idcategoria})"   title="Editar"><i class="bi bi-pencil-fill"></i></button>
@@ -90,7 +88,36 @@ const CategoriasModule = {
     });
   },
 
-  async _save() {},
+  async _save() {
+    const id     = document.getElementById('categoriaId').value;
+    const nombre = document.getElementById('mCategoria').value.trim();
+    const stockminimo = parseInt(document.getElementById('mStockMinimo').value);
+    clearErrors(['mCategoria']);
+    clearErrors(['mStockMinimo']);
+
+    if (!nombre) {
+      setError('mCategoria','err-mCategoria','El nombre de la categoria es requerido');
+      return;
+    }
+
+    if (isNaN(stockminimo) || stockminimo < 0) {
+      setError('mStockMinimo','err-mStockMinimo','El stock mínimo debe ser un número entero no negativo');
+      return;
+    }
+
+    const isEdit = !!id;
+    setLoading('btnSaveCategoria','btnSaveCategoriaText','btnSaveCategoriaSpinner', true);
+    try {
+      await http(isEdit ? `/api/categorias/${id}` : '/api/categorias', isEdit ? 'PUT' : 'POST', { nombrecategoria: nombre, stockminimo: stockminimo });
+      showToast(`Categoría ${isEdit ? 'actualizada' : 'creada'} correctamente`, 'success');
+      closeOverlay('modalCategoriaOverlay');
+      await this.load();
+    } catch (e) {
+      showToast(e.message, 'error');
+    } finally {
+      setLoading('btnSaveCategoria','btnSaveCategoriaText','btnSaveCategoriaSpinner', false);
+    }
+  },
 
   _bindEvents() {
     document.getElementById('btnNuevaCategoria')?.addEventListener('click',    () => this._openModal('new'));
