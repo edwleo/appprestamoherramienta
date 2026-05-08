@@ -698,6 +698,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .modal-panel.modal-sm { max-width: 400px; }
+.modal-panel.modal-lg { max-width: 800px; }
 
 @keyframes modalIn {
   from { opacity: 0; transform: scale(.92) translateY(16px); }
