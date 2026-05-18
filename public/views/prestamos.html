@@ -7,3 +7,220 @@
     <i class="bi bi-plus-lg"></i> Nuevo préstamo
   </button>
 </div>
+
+<div class="">
+
+  <form action="#" method="POST" onsubmit="return false;">
+    <!-- SECCIÓN 1: DATOS DEL TRABAJADOR -->
+    <div class="card shadow-sm mb-4 border-0">
+      <div class="card-header bg-secondary text-white py-2">
+        <h6 class="card-title mb-0">
+          <i class="bi bi-person-vcard me-2"></i>1. Identificación del
+          Trabajador
+        </h6>
+      </div>
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <!-- Entrada de DNI y Botón Buscar -->
+          <div class="col-12 col-md-4">
+            <label for="dniTrabajador" class="form-label fw-bold"
+              >Número de DNI</label
+            >
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                id="dniTrabajador"
+                placeholder="Ingrese 8 dígitos"
+                maxlength="8"
+              />
+              <button
+                class="btn btn-dark"
+                type="button"
+                id="btnBuscarTrabajador"
+              >
+                <i class="bi bi-search me-1"></i> Buscar
+              </button>
+            </div>
+          </div>
+          <!-- Nombres y Apellidos (Resultado) -->
+          <div class="col-12 col-md-8">
+            <label for="nombreTrabajador" class="form-label fw-bold"
+              >Apellidos y Nombres</label
+            >
+            <input
+              type="text"
+              class="form-control bg-light"
+              id="nombreTrabajador"
+              placeholder="Datos del trabajador (Se autocompletarán al buscar)"
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: CATÁLOGO Y SELECCIÓN DE HERRAMIENTAS -->
+    <div class="card shadow-sm mb-4 border-0">
+      <div class="card-header bg-secondary text-white py-2">
+        <h6 class="card-title mb-0">
+          <i class="bi bi-box-seam me-2"></i>2. Selección de Herramientas
+        </h6>
+      </div>
+      <div class="card-body">
+        <!-- Filtro por Categoría -->
+        <div class="row mb-4">
+          <div class="col-12 col-md-4">
+            <label for="categoriaHerramienta" class="form-label fw-bold"
+              >Filtrar por Categoría</label
+            >
+            <select class="form-select" id="categoriaHerramienta">
+              <option selected disabled value="">
+                -- Seleccione una categoría --
+              </option>
+              <option value="1">Herramientas Eléctricas</option>
+              <option value="2">Herramientas Manuales</option>
+              <option value="3">Equipos de Medición</option>
+              <option value="4">Seguridad y EPP</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabla de Herramientas Disponibles -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle border text-center table-sm">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Marca</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Modelo</th>
+                <th scope="col">Stock Disponible</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bosch</td>
+                <td>Rotomartillo Eléctrico</td>
+                <td>GBH 2-20 D</td>
+                <td><span class="badge bg-success fs-8">5 unidades</span></td>
+                <td>
+                  <button type="button" class="btn btn-outline-success btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i> Añadir
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Stanley</td>
+                <td>Juego de Llaves Clásicas</td>
+                <td>STMT72821-8</td>
+                <td><span class="badge bg-success fs-8">12 unidades</span></td>
+                <td>
+                  <button type="button" class="btn btn-outline-success btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i> Añadir
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>Fluke</td>
+                <td>Multímetro Digital</td>
+                <td>115 N</td>
+                <td>
+                  <span class="badge bg-warning text-dark fs-8">1 unidad</span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-success btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i> Añadir
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: RESUMEN DE HERRAMIENTAS ASIGNADAS -->
+    <div class="card shadow-sm mb-4 border-0">
+      <div class="card-header bg-secondary text-white py-2">
+        <h6 class="card-title mb-0">
+          <i class="bi bi-cart-check me-2"></i>3. Lista de Asignación Temporal
+        </h6>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle border text-center table-sm">
+            <thead class="table table-secondary">
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Herramienta Seleccionada</th>
+                <th scope="col">Marca / Modelo</th>
+                <th scope="col">Hora de Asignación</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila de Ejemplo 1 -->
+              <tr>
+                <td class="fw-bold">1</td>
+                <td>Rotomartillo Eléctrico</td>
+                <td>Bosch / GBH 2-20 D</td>
+                <td>
+                  <span class="text-muted small"
+                    ><i class="bi bi-clock me-1"></i>14:23:45</span
+                  >
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    title="Retirar por error"
+                  >
+                    <i class="bi bi-trash"></i> Retirar
+                  </button>
+                </td>
+              </tr>
+              <!-- Fila de Ejemplo 2 -->
+              <tr>
+                <td class="fw-bold">2</td>
+                <td>Multímetro Digital</td>
+                <td>Fluke / 115 N</td>
+                <td>
+                  <span class="text-muted small"
+                    ><i class="bi bi-clock me-1"></i>14:25:02</span
+                  >
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    title="Retirar por error"
+                  >
+                    <i class="bi bi-trash"></i> Retirar
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN FINAL -->
+    <div class="row mb-5">
+      <div
+        class="col-12 d-flex flex-column flex-sm-row justify-content-end gap-3"
+      >
+        <button
+          type="reset"
+          class="btn btn-outline-secondary order-2 order-sm-1"
+        >
+          <i class="bi bi-arrow-counterclockwise me-1"></i> Reiniciar Interfaz
+        </button>
+        <button type="submit" class="btn btn-success order-1 order-sm-2">
+          <i class="bi bi-check2-square me-1"></i> Confirmar Préstamo
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

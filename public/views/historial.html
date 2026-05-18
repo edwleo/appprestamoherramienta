@@ -1,1 +1,191 @@
-<h1>Historial</h1>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Historial</h1>
+    <p class="page-subtitle">Búsqueda de préstamos</p>
+  </div><!-- 
+  <button class="btn-primary-action" id="btnNuevoProducto">
+    <i class="bi bi-plus-lg"></i> Exportar PDF
+  </button> -->
+</div>
+
+<div class="">
+
+
+  <!-- SECCIÓN 1: FILTROS DE BÚSQUEDA -->
+  <div class="card shadow-sm mb-3 border-0">
+    <div class="card-header bg-dark text-white py-2">
+      <h6 class="card-title mb-0 fw-bold">
+        <i class="bi bi-sliders me-2"></i>Criterios de Búsqueda
+      </h6>
+    </div>
+    <div class="card-body py-2">
+      <form id="formFiltros" onsubmit="return false;">
+        <div class="row g-2 align-items-end">
+          <!-- Intervalo de Fechas -->
+          <div class="col-6 col-md-2">
+            <label for="fechaInicio" class="form-label mb-1 fw-semibold"
+              >Fecha Inicio</label
+            >
+            <input
+              type="date"
+              class="form-control form-control-sm"
+              id="fechaInicio"
+              value="2026-05-01"
+            />
+          </div>
+          <div class="col-6 col-md-2">
+            <label for="fechaFin" class="form-label mb-1 fw-semibold"
+              >Fecha Fin</label
+            >
+            <input
+              type="date"
+              class="form-control form-control-sm"
+              id="fechaFin"
+              value="2026-05-17"
+            />
+          </div>
+
+          <!-- Filtro Opcional de Categorías -->
+          <div class="col-12 col-md-3">
+            <label for="filtroCategoria" class="form-label mb-1 fw-semibold"
+              >Categoría (Opcional)</label
+            >
+            <select class="form-select form-select-sm" id="filtroCategoria">
+              <option value="TODAS" selected>
+                -- Todas las Herramientas --
+              </option>
+              <option value="Electricas">Herramientas Eléctricas</option>
+              <option value="Manuales">Herramientas Manuales</option>
+              <option value="Medicion">Equipos de Medición</option>
+            </select>
+          </div>
+
+          <!-- Botones de Control de Búsqueda -->
+          <div
+            class="col-12 col-md-5 d-flex gap-2 justify-content-md-end mt-2 mt-md-0"
+          >
+            <button
+              type="button"
+              id="btnReiniciar"
+              class="btn btn-sm btn-outline-secondary px-3 w-100 w-md-auto"
+            >
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar
+            </button>
+            <button
+              type="button"
+              id="btnBuscar"
+              class="btn btn-sm btn-primary px-4 w-100 w-md-auto"
+            >
+              <i class="bi bi-search me-1"></i>Buscar Historial
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: TABLA DE RESULTADOS -->
+  <div class="card shadow-sm mb-3 border-0">
+    <div
+      class="card-header bg-secondary text-white py-2 d-flex justify-content-between align-items-center"
+    >
+      <h6 class="card-title mb-0 fw-bold">
+        <i class="bi bi-table me-2"></i>Registros Encontrados
+      </h6>
+      <span class="badge bg-light text-dark py-1" id="contadorRegistros"
+        >Mostrando: 4 filas</span
+      >
+    </div>
+    <div class="card-body py-2">
+      <div class="table-responsive">
+        <table
+          class="table table-sm table-hover table-striped align-middle border text-center mb-1"
+          id="tablaHistorial"
+          style="font-size: 0.9rem"
+        >
+          <thead class="table-dark text-uppercase" style="font-size: 0.8rem">
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col" class="text-start">Trabajador</th>
+              <th scope="col">Herramienta</th>
+              <th scope="col">H. Entrega</th>
+              <th scope="col">H. Devolución</th>
+              <th scope="col" style="width: 110px">Estado Final</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHistorial">
+            <!-- Fila Estática 1 -->
+            <tr data-categoria="Electricas">
+              <td class="fw-semibold">12/05/2026</td>
+              <td class="text-start">Mendoza Quispe, Carlos Alberto</td>
+              <td>Rotomartillo Bosch GBH</td>
+              <td>07:30</td>
+              <td>16:45</td>
+              <td>
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100"
+                  >BUENO</span
+                >
+              </td>
+            </tr>
+            <!-- Fila Estática 2 -->
+            <tr data-categoria="Manuales">
+              <td class="fw-semibold">13/05/2026</td>
+              <td class="text-start">Alva Rodríguez, Jean Pierre</td>
+              <td>Juego de Llaves Stanley</td>
+              <td>08:15</td>
+              <td>17:02</td>
+              <td>
+                <span
+                  class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1 w-100"
+                  >REGULAR</span
+                >
+              </td>
+            </tr>
+            <!-- Fila Estática 3 -->
+            <tr data-categoria="Electricas">
+              <td class="fw-semibold">15/05/2026</td>
+              <td class="text-start">Mendoza Quispe, Carlos Alberto</td>
+              <td>Amoladora Angular Makita</td>
+              <td>10:00</td>
+              <td>15:30</td>
+              <td>
+                <span
+                  class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 w-100"
+                  >MALO</span
+                >
+              </td>
+            </tr>
+            <!-- Fila Estática 4 -->
+            <tr data-categoria="Medicion">
+              <td class="fw-semibold">16/05/2026</td>
+              <td class="text-start">Palomino Huamán, Sofía Elena</td>
+              <td>Multímetro Digital Fluke</td>
+              <td>07:45</td>
+              <td>12:15</td>
+              <td>
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 w-100"
+                  >BUENO</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTONES DE ACCIÓN COMPLEMENTARIOS -->
+  <div class="row">
+    <div class="col-12 d-flex justify-content-end">
+      <button
+        type="button"
+        id="btnExportarPdf"
+        class="btn btn-sm btn-danger px-4"
+      >
+        <i class="bi bi-file-earmark-pdf me-1"></i> Emitir Reporte PDF
+      </button>
+    </div>
+  </div>
+</div>

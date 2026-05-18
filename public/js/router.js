@@ -62,6 +62,16 @@ const ROUTES = {
     view: '/views/trabajadores.html',
     module: () => TrabajadoresModule
   },
+  compras: {
+    title: 'Compras',
+    view: '/views/compras.html',
+    module: () => ComprasModule
+  },
+  historial: {
+    title: 'Historial',
+    view: '/views/historial.html',
+    module: () => HistorialModule
+  },
   
   // ── Ejemplo de cómo agregar una ruta nueva en el futuro ──
   // clientes: {

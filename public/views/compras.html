@@ -1,1 +1,281 @@
-<h1>Compras</h1>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Compras</h1>
+    <p class="page-subtitle">Registro de adquisición de herramientas</p>
+  </div>
+  <button class="btn-primary-action" id="btnNuevoProducto">
+    <i class="bi bi-plus-lg"></i> Nueva compra
+  </button>
+</div>
+
+<div class="">
+
+
+  <form action="#" method="POST" onsubmit="return false;">
+    <!-- SECCIÓN 1: DATOS DEL COMPROBANTE Y PROVEEDOR -->
+    <div class="card shadow-sm mb-3 border-0">
+      <div class="card-header bg-dark text-white py-2">
+        <h6 class="card-title mb-0 fw-bold">
+          <i class="bi bi-receipt me-2"></i>1. Información del Comprobante y
+          Proveedor
+        </h6>
+      </div>
+      <div class="card-body py-2">
+        <div class="row g-2">
+          <!-- Fecha de Compra -->
+          <div class="col-12 col-md-2">
+            <label for="fechaCompra" class="form-label mb-1 fw-semibold"
+              >Fecha de Compra</label
+            >
+            <input
+              type="date"
+              class="form-control form-control-sm"
+              id="fechaCompra"
+              value="2026-05-17"
+            />
+          </div>
+          <!-- Tipo de Comprobante -->
+          <div class="col-12 col-md-2">
+            <label for="tipoComprobante" class="form-label mb-1 fw-semibold"
+              >Comprobante</label
+            >
+            <select class="form-select form-select-sm" id="tipoComprobante">
+              <option value="factura" selected>Factura</option>
+              <option value="boleta">Boleta de Venta</option>
+            </select>
+          </div>
+          <!-- Serie -->
+          <div class="col-6 col-md-1">
+            <label for="serieComprobante" class="form-label mb-1 fw-semibold"
+              >Serie</label
+            >
+            <input
+              type="text"
+              class="form-control form-control-sm text-uppercase"
+              id="serieComprobante"
+              placeholder="F001"
+              maxlength="4"
+            />
+          </div>
+          <!-- Número -->
+          <div class="col-6 col-md-2">
+            <label for="numComprobante" class="form-label mb-1 fw-semibold"
+              >Número</label
+            >
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              id="numComprobante"
+              placeholder="00001234"
+              maxlength="8"
+            />
+          </div>
+          <!-- Lista de Proveedores -->
+          <div class="col-12 col-md-5">
+            <label for="proveedorCompra" class="form-label mb-1 fw-semibold"
+              >Proveedor (Empresa)</label
+            >
+            <select class="form-select form-select-sm" id="proveedorCompra">
+              <option selected disabled value="">
+                -- Seleccione el proveedor --
+              </option>
+              <option value="1">Corporación Ferretera del Sur S.A.C.</option>
+              <option value="2">
+                Herramientas y Equipos Industriales S.A.
+              </option>
+              <option value="3">Suministros Globales del Perú</option>
+              <option value="4">Importaciones Bosch & Stanley S.R.L.</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: DETALLE Y ENTRADA DE ARTÍCULOS -->
+    <div class="card shadow-sm mb-3 border-0">
+      <div class="card-header bg-secondary text-white py-2">
+        <h6 class="card-title mb-0 fw-bold">
+          <i class="bi bi-box-seam-fill me-2"></i>2. Desglose de Herramientas
+          Adquiridas
+        </h6>
+      </div>
+      <div class="card-body py-2">
+        <!-- Formulario de Entrada Rápida (Agregar a la lista) -->
+        <div class="row g-2 align-items-end bg-light p-2 rounded border mb-3">
+          <div class="col-12 col-md-3">
+            <label
+              for="catHerramienta"
+              class="form-label mb-1 fw-semibold text-dark"
+              >Categoría</label
+            >
+            <select class="form-select form-select-sm" id="catHerramienta">
+              <option selected disabled value="">-- Seleccione --</option>
+              <option value="1">Herramientas Eléctricas</option>
+              <option value="2">Herramientas Manuales</option>
+              <option value="3">Equipos de Medición</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label
+              for="herramientaSeleccionada"
+              class="form-label mb-1 fw-semibold text-dark"
+              >Herramienta</label
+            >
+            <select
+              class="form-select form-select-sm"
+              id="herramientaSeleccionada"
+            >
+              <option selected disabled value="">-- Seleccione ítem --</option>
+              <option value="101">Amoladora Angular 4-1/2" (Makita)</option>
+              <option value="102">Taladro Percutor 1/2" (DeWalt)</option>
+              <option value="103">Calibrador Vernier Digital (Mitutoyo)</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label
+              for="precioCompra"
+              class="form-label mb-1 fw-semibold text-dark"
+              >P. Compra (S/)</label
+            >
+            <div class="input-group input-group-sm">
+              <span class="input-group-text">S/</span>
+              <input
+                type="number"
+                class="form-control form-control-sm text-end"
+                id="precioCompra"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <label
+              for="cantidadCompra"
+              class="form-label mb-1 fw-semibold text-dark"
+              >Cantidad</label
+            >
+            <input
+              type="number"
+              class="form-control form-control-sm text-center"
+              id="cantidadCompra"
+              placeholder="0"
+              min="1"
+            />
+          </div>
+          <div class="col-12 col-md-2">
+            <button type="button" class="btn btn-sm btn-primary w-100">
+              <i class="bi bi-plus-lg me-1"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla de Compras Añadidas -->
+        <div class="table-responsive">
+          <table
+            class="table table-sm table-hover align-middle border text-center mb-1"
+            style="font-size: 0.9rem"
+          >
+            <thead class="table-dark text-uppercase" style="font-size: 0.8rem">
+              <tr>
+                <th scope="col" style="width: 50px">Item</th>
+                <th scope="col" class="text-start">Categoría / Descripción</th>
+                <th scope="col" style="width: 120px">Precio Unit.</th>
+                <th scope="col" style="width: 100px">Cantidad</th>
+                <th scope="col" style="width: 140px">Subtotal</th>
+                <th scope="col" style="width: 80px">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila Ejemplo 1 -->
+              <tr>
+                <td class="fw-bold">1</td>
+                <td class="text-start">
+                  <span
+                    class="badge bg-secondary-subtle text-secondary border border-secondary-subtle mb-1 d-block style-code"
+                    style="width: max-content; font-size: 0.75rem"
+                    >Herramientas Eléctricas</span
+                  >
+                  Taladro Percutor 1/2" (DeWalt)
+                </td>
+                <td class="text-end">S/ 320.00</td>
+                <td>5</td>
+                <td class="text-end fw-semibold text-dark">S/ 1,600.00</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm py-0 px-2"
+                    style="font-size: 0.8rem"
+                    title="Eliminar ítem"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <!-- Fila Ejemplo 2 -->
+              <tr>
+                <td class="fw-bold">2</td>
+                <td class="text-start">
+                  <span
+                    class="badge bg-secondary-subtle text-secondary border border-secondary-subtle mb-1 d-block style-code"
+                    style="width: max-content; font-size: 0.75rem"
+                    >Equipos de Medición</span
+                  >
+                  Calibrador Vernier Digital (Mitutoyo)
+                </td>
+                <td class="text-end">S/ 185.00</td>
+                <td>2</td>
+                <td class="text-end fw-semibold text-dark">S/ 370.00</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm py-0 px-2"
+                    style="font-size: 0.8rem"
+                    title="Eliminar ítem"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+            <!-- Pie de tabla para totales resúmenes -->
+            <tfoot
+              class="table-light fw-bold border-top"
+              style="font-size: 0.9rem"
+            >
+              <tr>
+                <td colspan="4" class="text-end text-dark">
+                  Total Ope. Gravadas:
+                </td>
+                <td class="text-end text-dark">S/ 1,669.49</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td colspan="4" class="text-end text-dark">IGV (18%):</td>
+                <td class="text-end text-dark">S/ 300.51</td>
+                <td></td>
+              </tr>
+              <tr class="fs-6 bg-success-subtle text-success-emphasis">
+                <td colspan="4" class="text-end fw-bold">TOTAL A PAGAR:</td>
+                <td class="text-end fw-bold">S/ 1,970.00</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN FINAL -->
+    <div class="row mb-3">
+      <div class="col-12 d-flex justify-content-end gap-2">
+        <button type="reset" class="btn btn-sm btn-outline-secondary px-3">
+          <i class="bi bi-arrow-counterclockwise me-1"></i> Reiniciar
+        </button>
+        <button type="submit" class="btn btn-sm btn-success px-4">
+          <i class="bi bi-floppy me-1"></i> Guardar Compra
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
