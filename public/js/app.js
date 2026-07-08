@@ -94,8 +94,11 @@ const DeleteModal = {
    BADGES DE SIDEBAR
 ════════════════════════════════════════════ */
 function updateBadges() {
-  setText('badge-productos', AppState.productos.length);
+  //setText('badge-productos', AppState.productos.length);
   setText('badge-marcas',    AppState.marcas.length);
+  setText('badge-herramientas',    AppState.herramientas.length);
+  setText('badge-categorias',    AppState.categorias.length);
+  setText('badge-trabajadores',    AppState.trabajadores.length);
 }
 
 /* ════════════════════════════════════════════

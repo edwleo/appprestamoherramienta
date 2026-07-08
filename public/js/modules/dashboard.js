@@ -9,6 +9,7 @@ const DashboardModule = {
 
   async init() {
     // El enlace "Ver todos" del dashboard navega a productos
+    /*
     document.querySelector('[data-page="productos"].btn-link')
       ?.addEventListener('click', e => {
         e.preventDefault();
@@ -16,6 +17,7 @@ const DashboardModule = {
       });
 
     await this.load();
+    */
   },
 
   async load() {

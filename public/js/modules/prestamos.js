@@ -22,5 +22,20 @@ const PrestamosModule = {
 
   async _save() { },
 
-  _bindEvents() { }
+  async buscarPersona(){
+    const dni = document.getElementById('dniTrabajador').value
+    if (dni.length >= 8){
+      try {
+        const { data } = await http(`/api/trabajadores/${dni}`);
+        console.log(data)
+      } catch (e) {
+        console.log(e)
+        showToast('No encontrado', 'error');
+      }
+    }
+  },
+
+  _bindEvents() {
+    document.getElementById('btnBuscarTrabajador').addEventListener('click', () => this.buscarPersona())
+  }
 };
