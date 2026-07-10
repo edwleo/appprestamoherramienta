@@ -209,6 +209,7 @@ INSERT INTO categorias (categoria, stockminimo) VALUES
 ('EPP (Protección)', 3),
 ('Seguridad industrial', 3);
 
+
 INSERT INTO herramientas (idcategoria, idmarca, tipo, modelo, descripcion, fotografia, esinalambrico, voltaje) VALUES
 (1, 1, 'Eléctrica', 'Máquina de soldar inverter SMAW', 'Equipo para soldadura con electrodo revestido (6011, 7018, etc.)', NULL, 'No', 220),
 (1, 2, 'Eléctrica', 'Máquina de soldar inverter SMAW', 'Equipo para soldadura con electrodo revestido (6011, 7018, etc.)', NULL, 'No', 220),
